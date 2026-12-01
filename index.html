@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DULUX | Luxury International Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#c8a96a;
+  --bg:#080808;
+  --card:#121212;
+  --muted:#999;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:#fff;
+  font-family:'Montserrat',sans-serif;
+}
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 7%;border-bottom:1px solid #242424;
+  position:sticky;top:0;background:rgba(8,8,8,.95);
+  z-index:100;backdrop-filter:blur(10px)
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:27px;letter-spacing:4px;color:var(--gold)}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{color:white;text-decoration:none;font-size:11px;letter-spacing:2px}
+.navlinks a:hover{color:var(--gold)}
+.menu{display:none;color:var(--gold);font-size:24px;cursor:pointer}
+
+.hero{
+  min-height:85vh;display:flex;align-items:center;
+  padding:70px 10%;position:relative;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),
+  url('https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=2000&q=90');
+  background-size:cover;background-position:center
+}
+.hero-content{max-width:680px}
+.tag{color:var(--gold);letter-spacing:5px;font-size:11px;margin-bottom:24px}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(55px,8vw,110px);
+  font-weight:400;line-height:.95;margin-bottom:30px
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#ccc;font-size:14px;line-height:2;max-width:500px;margin-bottom:36px}
+.btn{
+  display:inline-block;border:1px solid var(--gold);
+  color:var(--gold);padding:15px 32px;
+  text-decoration:none;letter-spacing:2px;font-size:11px;
+  transition:.3s;cursor:pointer;background:transparent
+}
+.btn:hover{background:var(--gold);color:black}
+section{padding:90px 7%}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title .tag{margin-bottom:15px}
+.section-title h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:400
+}
+.filters{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:12px;margin-bottom:40px
+}
+.filter{
+ background:transparent;border:1px solid #333;color:#aaa;
+ padding:12px 20px;font-size:10px;letter-spacing:2px;
+ cursor:pointer;transition:.3s
+}
+.filter:hover,.filter.active{background:var(--gold);color:black;border-color:var(--gold)}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:24px
+}
+.product{
+ background:var(--card);border:1px solid #222;
+ overflow:hidden;transition:.4s
+}
+.product:hover{transform:translateY(-6px);border-color:#80643b}
+.product img{
+ width:100%;height:280px;object-fit:cover;
+ transition:.5s;display:block
+}
+.product:hover img{transform:scale(1.04)}
+.image-wrap{overflow:hidden;position:relative}
+.label{
+ position:absolute;top:15px;left:15px;
+ background:rgba(0,0,0,.8);color:var(--gold);
+ font-size:10px;letter-spacing:2px;padding:8px 12px
+}
+.product-info{padding:25px}
+.product-info small{color:var(--gold);letter-spacing:2px;font-size:10px}
+.product-info h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:28px;font-weight:500;margin:10px 0
+}
+.product-info p{color:#999;font-size:12px;line-height:1.8}
+.price{color:var(--gold);margin:18px 0;font-size:16px;letter-spacing:1px}
+.product-info .btn{width:100%;text-align:center}
+
+.company-grid,.founder-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:35px;align-items:center;max-width:1100px;margin:auto
+}
+.company-grid img,.founder-grid img{
+ width:100%;height:420px;object-fit:cover
+}
+.company-copy p,.founder-copy p{
+ color:#aaa;line-height:2;margin:18px 0;font-size:14px
+}
+.company-copy h2,.founder-copy h2{
+ font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:400
+}
+.services{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:22px;margin-top:40px
+}
+.service{padding:28px;border:1px solid #292929;background:#101010}
+.service h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:26px;font-weight:400;color:var(--gold);margin-bottom:12px
+}
+.service p{color:#999;font-size:12px;line-height:1.9}
+.about{background:#101010;text-align:center}
+.about p{
+ color:#aaa;max-width:700px;margin:25px auto;
+ font-size:14px;line-height:2
+}
+.about h2{
+ font-family:'Cormorant Garamond',serif;font-size:55px;font-weight:400
+}
+.contact{
+ text-align:center;
+ background:linear-gradient(0deg,#000,#121212)
+}
+.contact h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:50px;font-weight:400;margin-bottom:20px
+}
+.contact p{color:#999;margin-bottom:30px;line-height:2}
+footer{
+ padding:30px 7%;border-top:1px solid #222;
+ display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;
+ color:#666;font-size:10px;letter-spacing:2px
+}
+footer span{color:var(--gold)}
+.modal{
+ position:fixed;inset:0;background:rgba(0,0,0,.85);
+ display:none;align-items:center;justify-content:center;
+ z-index:200;padding:20px
+}
+.modal.show{display:flex}
+.modal-content{
+ background:#111;border:1px solid var(--gold);
+ padding:35px;max-width:450px;width:100%
+}
+.modal-content h3{
+ font-family:'Cormorant Garamond',serif;font-size:35px;
+ font-weight:400;margin-bottom:20px
+}
+.modal-content input,.modal-content textarea{
+ width:100%;padding:14px;margin:10px 0;
+ background:#080808;color:white;border:1px solid #333;
+ font-family:inherit
+}
+.modal-content textarea{height:100px}
+.close{float:right;cursor:pointer;color:var(--gold);font-size:25px}
+
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ nav{padding:20px 5%}
+ .navlinks{
+  display:none;position:absolute;top:75px;left:0;width:100%;
+  background:#080808;padding:25px;flex-direction:column
+ }
+ .navlinks.open{display:flex}
+ .menu{display:block}
+ section{padding:65px 5%}
+ .grid{grid-template-columns:1fr}
+ .company-grid,.founder-grid{grid-template-columns:1fr}
+ .services{grid-template-columns:1fr}
+ .hero{padding:60px 6%;min-height:75vh}
+ .hero h1{font-size:65px}
+ .section-title h2{font-size:38px}
+ footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">DULUX</div>
+  <div class="navlinks" id="navlinks">
+    <a href="#home">ACCUEIL</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#about">À PROPOS</a>
+    <a href="#company">LA MAISON</a>
+    <a href="#founder">FONDATRICE</a>
+    <a href="#contact">CONTACT</a>
+    <select id="language" aria-label="Language" onchange="changeLanguage(this.value)" style="background:#080808;color:#c8a96a;border:1px solid #333;padding:8px">
+      <option value="fr">FR</option>
+      <option value="en">EN</option>
+      <option value="ar">AR</option>
+      <option value="es">ES</option>
+      <option value="de">DE</option>
+    </select>
+  </div>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">L'ART DU LUXE ABSOLU</div>
+    <h1>Beyond<br><span>Luxury.</span></h1>
+    <p>
+      Découvrez un monde où l'exception devient réalité.
+      Palais majestueux, résidences privées, yachts,
+      jets et automobiles d'exception.
+    </p>
+    <a href="#collection" class="btn">EXPLORER LA COLLECTION</a>
+  </div>
+</header>
+
+<section id="collection">
+  <div class="section-title">
+    <div class="tag">UNE COLLECTION EXCLUSIVE</div>
+    <h2>Objets d'Exception</h2>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" onclick="filterItems('all',this)">TOUT</button>
+    <button class="filter" onclick="filterItems('cars',this)">AUTOMOBILES</button>
+    <button class="filter" onclick="filterItems('villas',this)">VILLAS & PALAIS</button>
+    <button class="filter" onclick="filterItems('jets',this)">JETS PRIVÉS</button>
+    <button class="filter" onclick="filterItems('yachts',this)">YACHTS</button>
+  </div>
+
+  <div class="grid" id="products">
+
+    <article class="product" data-category="cars">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=900&q=85" alt="Rolls Royce de luxe">
+        <div class="label">EXCLUSIVE</div>
+      </div>
+      <div class="product-info">
+        <small>AUTOMOBILE / ROYALE</small>
+        <h3>Rolls-Royce Phantom</h3>
+        <p>Un chef-d'œuvre de raffinement, de silence et d'élégance.</p>
+        <div class="price">€ 550 000</div>
+        <button class="btn" onclick="openModal('Rolls-Royce Phantom')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+    <article class="product" data-category="cars">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85" alt="Mercedes">
+        <div class="label">PRESTIGE</div>
+      </div>
+      <div class="product-info">
+        <small>AUTOMOBILE / LUXURY</small>
+        <h3>Mercedes-Benz</h3>
+        <p>Design iconique, technologie et confort incomparable.</p>
+        <div class="price">€ 180 000</div>
+        <button class="btn" onclick="openModal('Mercedes-Benz')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+    <article class="product" data-category="cars">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Porsche">
+        <div class="label">SPORT</div>
+      </div>
+      <div class="product-info">
+        <small>AUTOMOBILE / SPORT</small>
+        <h3>Porsche 911</h3>
+        <p>Une silhouette intemporelle, une expérience sportive.</p>
+        <div class="price">€ 230 000</div>
+        <button class="btn" onclick="openModal('Porsche 911')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+    <article class="product" data-category="cars">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85" alt="Audi">
+        <div class="label">MODERN</div>
+      </div>
+      <div class="product-info">
+        <small>AUTOMOBILE / MODERN</small>
+        <h3>Audi RS</h3>
+        <p>Performance, sophistication et design contemporain.</p>
+        <div class="price">€ 140 000</div>
+        <button class="btn" onclick="openModal('Audi RS')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+    <article class="product" data-category="villas">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=85" alt="Villa de luxe">
+        <div class="label">PRIVATE ESTATE</div>
+      </div>
+      <div class="product-info">
+        <small>IMMOBILIER / VILLA</small>
+        <h3>Villa Infinity</h3>
+        <p>Une résidence privée entre architecture et nature.</p>
+        <div class="price">€ 8 500 000</div>
+        <button class="btn" onclick="openModal('Villa Infinity')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+    <article class="product" data-category="villas">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Palais">
+        <div class="label">ROYAL COLLECTION</div>
+      </div>
+      <div class="product-info">
+        <small>IMMOBILIER / PALACE</small>
+        <h3>Royal Palace</h3>
+        <p>Une demeure grandiose aux détails architecturaux remarquables.</p>
+        <div class="price">€ 25 000 000</div>
+        <button class="btn" onclick="openModal('Royal Palace')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+    <article class="product" data-category="jets">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=85" alt="Jet privé">
+        <div class="label">PRIVATE AVIATION</div>
+      </div>
+      <div class="product-info">
+        <small>AVIATION / PRIVATE</small>
+        <h3>Executive Jet</h3>
+        <p>Voyagez dans un univers privé conçu pour le confort.</p>
+        <div class="price">€ 18 000 000</div>
+        <button class="btn" onclick="openModal('Executive Jet')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+    <article class="product" data-category="jets">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=900&q=85" alt="Avion privé">
+        <div class="label">SIGNATURE</div>
+      </div>
+      <div class="product-info">
+        <small>AVIATION / LUXURY</small>
+        <h3>Private Airliner</h3>
+        <p>Une expérience aérienne à la hauteur des plus grandes ambitions.</p>
+        <div class="price">€ 48 000 000</div>
+        <button class="btn" onclick="openModal('Private Airliner')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+    <article class="product" data-category="yachts">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=900&q=85" alt="Yacht de luxe">
+        <div class="label">OCEAN COLLECTION</div>
+      </div>
+      <div class="product-info">
+        <small>MARINE / SUPERYACHT</small>
+        <h3>Ocean Majesty</h3>
+        <p>Une élégance maritime, entre liberté et exclusivité.</p>
+        <div class="price">€ 12 000 000</div>
+        <button class="btn" onclick="openModal('Ocean Majesty')">DÉCOUVRIR</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="tag">NOTRE VISION</div>
+  <h2>Beyond Ordinary.</h2>
+  <p>
+    DULUX est un univers dédié aux biens les plus prestigieux.
+    Nous réunissons les plus belles créations de l'automobile,
+    de l'immobilier, de l'aviation privée et du yachting.
+    Chaque pièce représente une vision unique de l'excellence.
+  </p>
+</section>
+
+<section id="company">
+  <div class="section-title">
+    <div class="tag">DULUX / THE HOUSE</div>
+    <h2>Une maison tournée vers l'exception</h2>
+  </div>
+  <div class="company-grid">
+    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Intérieur de prestige">
+    <div class="company-copy">
+      <h2>Une vision.<br>Une signature.</h2>
+      <p>DULUX est conçue comme une vitrine internationale dédiée à la découverte d'univers de prestige : immobilier, automobiles, aviation privée et yachting.</p>
+      <p>Notre ambition est de présenter une sélection inspirante, une expérience de navigation élégante et un point de contact pour les demandes d'information.</p>
+      <p><strong style="color:var(--gold)">Note :</strong> les articles et prix affichés dans cette démonstration sont illustratifs et ne constituent pas des offres vérifiées.</p>
+    </div>
+  </div>
+  <div class="services">
+    <div class="service"><h3>Immobilier</h3><p>Villas, résidences, appartements et propriétés remarquables présentés dans une sélection éditoriale.</p></div>
+    <div class="service"><h3>Automobile</h3><p>Des automobiles de prestige, de collection et des modèles au design exceptionnel.</p></div>
+    <div class="service"><h3>Art de voyager</h3><p>Univers du yachting et de l'aviation privée, pour découvrir les horizons du voyage exclusif.</p></div>
+  </div>
+</section>
+
+<section id="founder">
+  <div class="section-title">
+    <div class="tag">THE FOUNDER</div>
+    <h2>Doha Baalas</h2>
+  </div>
+  <div class="founder-grid">
+    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85" alt="Espace de travail élégant">
+    <div class="founder-copy">
+      <h2>À l'origine de DULUX</h2>
+      <p>Doha Baalas, fondatrice de DULUX, porte le projet d'une plateforme au langage visuel élégant, inspirée par l'architecture, le design, l'innovation et l'univers du luxe.</p>
+      <p>Cette présentation est un profil de marque à personnaliser avec les informations biographiques, les expériences et les réalisations que la fondatrice souhaite rendre publiques.</p>
+      <a class="btn" href="mailto:dohabaalas12@gmail.com?subject=Contact%20DULUX">CONTACTER LA FONDATRICE</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="tag">SERVICE PRIVÉ</div>
+  <h2>Votre prochaine<br>exception vous attend.</h2>
+  <p>Explorez. Découvrez. Choisissez l'extraordinaire.</p>
+  <button class="btn" onclick="openModal('Demande générale')">CONTACTER NOTRE ÉQUIPE</button>
+</section>
+
+<footer>
+  <div>© 2026 <span>DULUX</span></div>
+  <div>THE ART OF EXCEPTION</div>
+  <div><a style="color:var(--gold);text-decoration:none" href="mailto:dohabaalas12@gmail.com">dohabaalas12@gmail.com</a></div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <h3>Une acquisition d'exception</h3>
+    <p style="color:#aaa;font-size:12px;line-height:2">
+      Contactez-nous pour plus d'informations.
+    </p>
+    <input id="name" placeholder="Votre nom">
+    <input id="email" placeholder="Votre email">
+    <textarea id="message"></textarea>
+    <button class="btn" style="width:100%" onclick="sendEmail()">ENVOYER</button>
+  </div>
+</div>
+
+<script>
+const translations={
+  fr:{nav:["ACCUEIL","COLLECTION","À PROPOS","LA MAISON","FONDATRICE","CONTACT"],hero:"L'ART DU LUXE ABSOLU",explore:"EXPLORER LA COLLECTION"},
+  en:{nav:["HOME","COLLECTION","ABOUT","THE HOUSE","FOUNDER","CONTACT"],hero:"THE ART OF ABSOLUTE LUXURY",explore:"EXPLORE THE COLLECTION"},
+  ar:{nav:["الرئيسية","المجموعة","من نحن","الدار","المؤسسة","اتصل"],hero:"فن الفخامة المطلقة",explore:"استكشف المجموعة"},
+  es:{nav:["INICIO","COLECCIÓN","SOBRE NOSOTROS","LA CASA","FUNDADORA","CONTACTO"],hero:"EL ARTE DEL LUJO ABSOLUTO",explore:"EXPLORAR LA COLECCIÓN"},
+  de:{nav:["START","KOLLEKTION","ÜBER UNS","DAS HAUS","GRÜNDERIN","KONTAKT"],hero:"DIE KUNST ABSOLUTEN LUXUS",explore:"KOLLEKTION ENTDECKEN"}
+};
+
+function changeLanguage(lang){
+  const t=translations[lang];
+  if(!t)return;
+  const links=document.querySelectorAll("#navlinks a");
+  t.nav.forEach((label,i)=>{if(links[i])links[i].textContent=label;});
+  document.querySelector(".hero .tag").textContent=t.hero;
+  document.querySelector(".hero .btn").textContent=t.explore;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
+}
+
+function toggleMenu(){
+ document.getElementById('navlinks').classList.toggle('open');
+}
+
+function filterItems(category,button){
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('.product').forEach(item=>{
+   item.style.display=(category==='all'||item.dataset.category===category)?'block':'none';
+ });
+}
+
+function openModal(product){
+ document.getElementById('modal').classList.add('show');
+ document.getElementById('message').value="Bonjour, je souhaite obtenir plus d'informations sur "+product+".";
+}
+
+function closeModal(){
+ document.getElementById('modal').classList.remove('show');
+}
+
+function sendEmail(){
+ let name=document.getElementById('name').value;
+ let email=document.getElementById('email').value;
+ let message=document.getElementById('message').value;
+ if(!name||!email||!message){
+   alert('Veuillez remplir tous les champs.');
+   return;
+ }
+ let subject=encodeURIComponent("Demande DULUX");
+ let body=encodeURIComponent("Nom: "+name+"\nEmail: "+email+"\n\n"+message);
+ window.location.href="mailto:dohabaalas12@gmail.com?subject="+subject+"&body="+body;
+}
+
+document.getElementById('modal').addEventListener('click',function(e){
+ if(e.target===this)closeModal();
+});
+</script>
+</body>
+</html>
